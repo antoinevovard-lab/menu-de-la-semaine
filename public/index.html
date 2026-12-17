@@ -194,23 +194,48 @@ h1{font-size:clamp(28px,5vw,44px);font-weight:800}
 .sheet input:not([type=checkbox]),.sheet select{width:100%;height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
 .sheet input:focus,.sheet select:focus{border-color:var(--tom);outline:none}
 .fl{display:grid;gap:4px;font-weight:700;font-size:14px}
+.fl[hidden]{display:none}
 .phb{display:flex;flex-wrap:wrap;gap:8px}
 #fPrev{max-height:220px;max-width:100%;border-radius:12px;object-fit:contain;justify-self:start;margin-top:8px}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .stat{font-size:14px;color:var(--mute)}
-.pp{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px;border-radius:12px;background:var(--soft)}
-.pp label{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}
-.pp input[type=checkbox]{width:20px;height:20px;accent-color:var(--tom)}
-.sheet .pp input[type=number]{width:80px;text-align:center;font-weight:700}
-.pp .stat{flex-basis:100%}
-.ih{display:flex;align-items:baseline;gap:8px;font-size:20px}
-.ih span{font-family:"Nunito Sans",system-ui,sans-serif;font-size:14px;color:var(--mute);font-weight:600}
-.ings{display:grid;gap:8px}
-#ingBase .ing input{background:var(--soft)}
-.ing{display:grid;grid-template-columns:62px 76px minmax(0,1fr) 44px;grid-template-areas:"q u n x" "r r r m";gap:6px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.ing .q{grid-area:q}.ing .u{grid-area:u}.ing .n{grid-area:n}.ing .r{grid-area:r}.ing .x{grid-area:x;font-size:20px}.ing .mv{grid-area:m}
-.mv svg{width:18px;height:18px}
-@media(min-width:640px){.ing{grid-template-columns:70px 86px minmax(0,1fr) 170px 44px 44px;grid-template-areas:"q u n r m x";padding-bottom:0;border:0}}
+.ed .sh-b{gap:22px}
+.grp1{display:grid;gap:10px}
+.gh{font-size:18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.gh span{font-family:"Nunito Sans",system-ui,sans-serif;font-size:13px;color:var(--mute);font-weight:600}
+.btn.wide{width:100%}
+.btn.grow{flex:1}
+.seg button svg{width:17px;height:17px}
+#fStat:empty{display:none}
+#fStat{margin:0}
+.pp{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:12px 14px;border-radius:12px;background:var(--soft)}
+.ppk{font-weight:700}
+.stp{display:flex;align-items:center;gap:6px}
+.sb{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:20px;font-weight:700}
+#fServ{min-width:34px;text-align:center;font-family:Outfit,system-ui,sans-serif;font-weight:800;font-size:22px}
+.pp .stat{grid-column:1/-1;margin:0}
+.lnk{grid-column:1/-1;justify-self:start;border:0;background:none;padding:6px 0;color:var(--tomd);font-weight:700;text-decoration:underline;font-size:14px}
+.ings{display:grid;border-top:1px solid var(--line)}
+.ings:empty{display:none}
+.ing{border-bottom:1px solid var(--line)}
+.iv{width:100%;display:grid;grid-template-columns:76px minmax(0,1fr) auto;grid-template-areas:"q n c" "q r c";column-gap:10px;align-items:center;text-align:start;border:0;background:none;padding:10px 2px;min-height:56px;cursor:pointer}
+.iv b{grid-area:q;font-weight:700}
+.iv .in2{grid-area:n;font-size:16px}
+.iv .in2 em{color:var(--mute)}
+.iv small{grid-area:r;color:var(--mute);font-size:12px}
+.iv svg{grid-area:c;color:var(--mute);transition:transform .15s}
+.ing.open{background:var(--soft);border-radius:12px;padding:0 10px;margin:6px 0;border-bottom:0}
+.ing.open .iv svg{transform:rotate(180deg)}
+.ie{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:2px 0 14px}
+.ie label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.ie .full{grid-column:1/-1}
+.ia{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.ia .btn{flex:1 1 auto}
+#ingBase .iv b,#ingBase .in2{color:var(--mute)}
+.edmore{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+.edmore[hidden]{display:none}
+.sheet.ed .sh-b{flex:1}
+@media(max-width:779px){#ov{align-items:stretch}.sheet.ed{height:100dvh;max-height:100dvh;border-radius:0}}
 .empty-i{color:var(--mute);margin:0}
 .vmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--mute);font-size:15px}
 .vmeta a{color:var(--tomd);font-weight:700;overflow-wrap:anywhere}
@@ -221,47 +246,57 @@ h1{font-size:clamp(28px,5vw,44px);font-weight:800}
 .vl.base li{color:var(--mute)}
 </style>
 <div class="ov" id="ov" hidden>
- <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="edTitle">
+ <div class="sheet ed" role="dialog" aria-modal="true" aria-labelledby="edTitle">
   <div class="sh-h">
-   <div><span class="sl" id="edWhen"></span><h2 id="edTitle">Nouveau repas</h2></div>
+   <div><span class="sl" id="edWhen"></span><h2 id="edTitle">Nouveau plat</h2></div>
    <button class="x" id="edClose" aria-label="Fermer">×</button>
   </div>
   <div class="sh-b">
-   <div class="seg" id="seg">
-    <button data-m="name" aria-pressed="true">Nom du plat</button>
-    <button data-m="link" aria-pressed="false">Lien</button>
-    <button data-m="photo" aria-pressed="false">Photo</button>
-   </div>
-   <div data-p="name"><input id="fName" placeholder="ex. Gratin dauphinois" aria-label="Nom du plat" autocomplete="off"></div>
-   <div data-p="link" hidden><input id="fUrl" type="url" inputmode="url" placeholder="https://www.marmiton.org/recettes/…" aria-label="Lien de la recette"></div>
-   <div data-p="photo" hidden>
-    <div class="phb">
-     <label class="btn">Prendre une photo<input id="fCam" type="file" accept="image/*" capture="environment" hidden></label>
-     <label class="btn ghost">Choisir une image<input id="fGal" type="file" accept="image/*" hidden></label>
+   <section class="grp1">
+    <h3 class="gh">Recette</h3>
+    <div class="seg" id="seg">
+     <button data-m="name" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>Nom</button>
+     <button data-m="link" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg>Lien</button>
+     <button data-m="photo" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>Photo</button>
     </div>
-    <img id="fPrev" alt="Photo de la recette" hidden>
-    <p class="stat">La photo sert seulement à lire la recette : elle n’est pas conservée.</p>
-   </div>
-   <div class="row"><button class="btn" id="fetch">Trouver les ingrédients</button><span class="stat" id="fStat" aria-live="polite"></span></div>
-   <label class="fl">Nom affiché dans le planning<input id="fTitle" autocomplete="off"></label>
-   <div class="pp">
-    <label><input type="checkbox" id="fOver"> Nombre de personnes spécifique à ce repas</label>
-    <input id="fServ" type="number" min="1" max="30" inputmode="numeric" aria-label="Personnes pour ce repas">
-    <span class="stat" id="fServHint"></span>
-   </div>
-   <h3 class="ih">Indispensables <span id="fCount"></span></h3>
-   <div id="ingList" class="ings"></div>
-   <div><button class="btn ghost" id="addIng">+ Ajouter un ingrédient</button></div>
-   <h3 class="ih">Au besoin <span>placard : pas dans les courses par défaut</span></h3>
-   <div id="ingBase" class="ings"></div>
-   <div><button class="btn ghost" id="addBase">+ Ajouter au besoin</button></div>
+    <div data-p="name"><input id="fName" placeholder="Nom du plat, ex. gratin dauphinois" aria-label="Nom du plat" autocomplete="off"></div>
+    <div data-p="link" hidden><input id="fUrl" type="url" inputmode="url" placeholder="Colle le lien de la recette" aria-label="Lien de la recette"></div>
+    <div data-p="photo" hidden>
+     <div class="phb">
+      <label class="btn">Prendre une photo<input id="fCam" type="file" accept="image/*" capture="environment" hidden></label>
+      <label class="btn ghost">Choisir une image<input id="fGal" type="file" accept="image/*" hidden></label>
+     </div>
+     <img id="fPrev" alt="Photo de la recette" hidden>
+     <p class="stat">La photo sert seulement à lire la recette : elle n’est pas conservée.</p>
+    </div>
+    <button class="btn wide" id="fetch">Trouver les ingrédients</button>
+    <p class="stat" id="fStat" aria-live="polite"></p>
+   </section>
+   <section class="grp1">
+    <label class="fl" id="fTitleWrap">Nom du plat dans le planning<input id="fTitle" autocomplete="off"></label>
+    <div class="pp">
+     <span class="ppk">Personnes</span>
+     <div class="stp"><button class="sb" id="fMinus" aria-label="Une personne de moins">−</button><output id="fServ" aria-live="polite">4</output><button class="sb" id="fPlus" aria-label="Une personne de plus">+</button></div>
+     <p class="stat" id="fServHint"></p>
+     <button class="lnk" id="fReset" hidden>Revenir au nombre de la semaine</button>
+    </div>
+   </section>
+   <section class="grp1">
+    <h3 class="gh">À acheter <span id="fCount"></span></h3>
+    <div id="ingList" class="ings"></div>
+    <p class="empty-i" id="ingEmpty">Aucun ingrédient pour l’instant : touche « Trouver les ingrédients » ou ajoute-les à la main.</p>
+    <button class="btn ghost wide" id="addIng">+ Ajouter un ingrédient</button>
+   </section>
+   <section class="grp1">
+    <h3 class="gh">Au besoin <span>déjà au placard, hors liste de courses</span></h3>
+    <div id="ingBase" class="ings"></div>
+    <button class="btn ghost wide" id="addBase">+ Ajouter au besoin</button>
+   </section>
+   <div class="edmore" id="edMore"><button class="btn ghost" id="edDup">Dupliquer ce plat</button><button class="btn ghost danger" id="edDel">Supprimer ce plat</button></div>
   </div>
   <div class="sh-f">
-   <button class="btn ghost danger" id="edDel">Supprimer</button>
-   <button class="btn ghost" id="edDup">Dupliquer</button>
-   <span class="sp"></span>
    <button class="btn ghost" id="edCancel">Annuler</button>
-   <button class="btn" id="edSave">Enregistrer</button>
+   <button class="btn grow" id="edSave">Enregistrer</button>
   </div>
  </div>
 </div>
@@ -459,17 +494,24 @@ function paste(slotId){
 /* ---------- éditeur ---------- */
 function stat(t){$('fStat').textContent=t||''}
 function setMode(m){draft.mode=m;for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.m===m);
- for(const p of document.querySelectorAll('[data-p]'))p.hidden=p.dataset.p!==m}
+ for(const p of document.querySelectorAll('[data-p]'))p.hidden=p.dataset.p!==m;
+ $('fTitleWrap').hidden=m==='name'}
 function setPreview(){const p=$('fPrev');p.hidden=!draft.photoUrl;if(draft.photoUrl)p.src=draft.photoUrl;else p.removeAttribute('src')}
-function servUI(){$('fOver').checked=draft.over;$('fServ').disabled=!draft.over;$('fServ').value=effD();
- $('fServHint').textContent=draft.over?`La semaine est réglée sur ${persons()} personnes.`:`Suit le réglage de la semaine (${persons()} personnes).`}
+function servUI(){$('fServ').textContent=effD();$('fReset').hidden=!draft.over;
+ $('fServHint').textContent=draft.over?`Spécifique à ce plat (la semaine est réglée sur ${persons()}).`:'Comme le reste de la semaine.'}
+function setServ(n){n=Math.max(1,Math.min(30,n));if(n===persons())draft.over=false;else{draft.over=true;draft.serv=n}rescale(n);servUI();renderIngs()}
 function rescale(n){if(!draft||!n||n===draft.base)return;const f=n/draft.base;draft.ings.forEach(i=>{if(i.q!=null)i.q*=f});draft.base=n;servUI();renderIngs()}
-function rowHtml(g,i){return `<div class="ing" data-i="${i}"><input class="q" inputmode="decimal" aria-label="Quantité" placeholder="—" value="${esc(fmtNum(nice(g.q,g.u)))}"><input class="u" aria-label="Unité" placeholder="unité" list="units" value="${esc(g.u)}"><input class="n" aria-label="Ingrédient" placeholder="ingrédient" value="${esc(g.n)}"><select class="r" aria-label="Rayon">${RAY.map(r=>`<option${r===g.r?' selected':''}>${esc(r)}</option>`).join('')}</select><button class="x mv" data-mv="${i}" title="${g.b?'Passer en indispensable':'Passer en au besoin'}" aria-label="${g.b?'Passer en indispensable':'Passer en au besoin'} : ${esc(g.n)}">${g.b?MV.up:MV.down}</button><button class="x" data-del="${i}" aria-label="Retirer ${esc(g.n)}">×</button></div>`}
+let openIng=-1;
+const CHEV='<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+function rowHtml(g,i){const open=i===openIng,q=g.q==null?'':fmtNum(nice(g.q,g.u));
+ return `<div class="ing${open?' open':''}" data-i="${i}"><button class="iv" data-open="${i}" aria-expanded="${open}"><b>${q?esc(q+(g.u?' '+g.u:'')):'—'}</b><span class="in2">${esc(g.n)||'<em>Nouvel ingrédient</em>'}</span><small>${esc(g.r)}</small>${CHEV}</button>`
+ +(open?`<div class="ie"><label>Quantité<input class="q" inputmode="decimal" placeholder="—" value="${esc(q)}"></label><label>Unité<input class="u" list="units" placeholder="g, kg… ou vide" value="${esc(g.u)}"></label><label class="full">Ingrédient<input class="n" placeholder="ex. pommes de terre" value="${esc(g.n)}"></label><label class="full">Rayon<select class="r">${RAY.map(r=>`<option${r===g.r?' selected':''}>${esc(r)}</option>`).join('')}</select></label><div class="ia"><button class="btn ghost" data-mv="${i}">${g.b?'Mettre dans les courses':'Passer en « au besoin »'}</button><button class="btn ghost danger" data-del="${i}">Retirer</button><button class="btn" data-close>OK</button></div></div>`:'')+'</div>'}
 function renderIngs(){
  const rows=draft.ings.map((g,i)=>[g,i]),main=rows.filter(([g])=>!g.b),base=rows.filter(([g])=>g.b);
- $('ingList').innerHTML=main.map(([g,i])=>rowHtml(g,i)).join('')||'<p class="empty-i">Aucun ingrédient pour l’instant : utilise « Trouver les ingrédients » ou ajoute-les à la main.</p>';
- $('ingBase').innerHTML=base.map(([g,i])=>rowHtml(g,i)).join('')||'<p class="empty-i">Rien : sel, poivre, huile et épices viendront ici.</p>';
- $('fCount').textContent=draft.ings.length?`${main.length} · quantités pour ${effD()} pers.`:'';
+ $('ingList').innerHTML=main.map(([g,i])=>rowHtml(g,i)).join('');
+ $('ingBase').innerHTML=base.map(([g,i])=>rowHtml(g,i)).join('');
+ $('ingEmpty').hidden=main.length>0;
+ $('fCount').textContent=main.length?`${main.length} · pour ${effD()} pers.`:'';
 }
 function openEditor(id){
  const[,d,s]=id.split('_'),m=S.meals[id],others=dishesOf(id.split('_').slice(0,3).join('_')).filter(x=>x!==id).length;
@@ -479,16 +521,16 @@ function openEditor(id){
  $('edWhen').textContent=`${DAYSL[d]} ${fmtD.format(dt)} · ${s==='midi'?'Midi':'Soir'}`;
  $('edTitle').textContent=m?'Modifier le plat':(others?'Plat supplémentaire':'Nouveau plat');
  $('fName').value=draft.name;$('fUrl').value=draft.url;$('fTitle').value=draft.title;
- $('edDel').hidden=!m;stat('');setMode(draft.mode);setPreview();servUI();renderIngs();
+ $('edMore').hidden=!m;openIng=-1;stat('');setMode(draft.mode);setPreview();servUI();renderIngs();
  $('ov').hidden=false;document.body.classList.add('lock');
- const f={name:'fName',link:'fUrl',photo:'fTitle'}[draft.mode];if(matchMedia('(min-width:780px)').matches)$(f).focus();
+ const f={name:'fName',link:'fUrl',photo:'fCam'}[draft.mode];if(matchMedia('(min-width:780px)').matches)$(f).focus();
 }
 function closeEditor(){ctl?.abort();if(draft?.photoUrl)URL.revokeObjectURL(draft.photoUrl);draft=null;$('ov').hidden=true;document.body.classList.remove('lock')}
 function hostOf(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}}
 function slugWords(u){try{return new URL(u).pathname.split(/[\/_\-.+]+/).filter(w=>w&&!/^\d+$/.test(w)&&!/^(recettes?|aspx|html?|php|fr|www|r|recipe|recipes)$/i.test(w)).join(' ')}catch(e){return ''}}
 function buildData(){
  const d=draft,[w,day,slot]=d.id.split('_');
- const title=(d.title.trim()||d.name.trim()||(d.mode==='link'?slugWords(d.url)||hostOf(d.url):'')||'Plat').slice(0,80);
+ const title=((d.mode==='name'?d.name.trim():d.title.trim())||d.title.trim()||d.name.trim()||(d.mode==='link'?slugWords(d.url)||hostOf(d.url):'')||'Plat').slice(0,80);
  const e=effD();
  return {week:w,day:+day,slot,order:d.order||Date.now(),mode:d.mode,name:d.name.trim(),url:d.mode==='link'?d.url.trim():'',title,servings:d.over?e:null,baseServings:e,
   ingredients:d.ings.filter(i=>i.n.trim()).map(i=>({q:i.q==null?null:Math.round(i.q*100)/100,u:i.u.trim(),n:i.n.trim(),r:RAY.includes(i.r)?i.r:'Autre',b:!!i.b}))};
@@ -516,7 +558,7 @@ async function fetchIngs(){
   if(!draft||draft.id!==id)return;
   if(!r.ingredients?.length){stat('Aucun ingrédient trouvé : essaie avec le nom du plat.');return}
   draft.ings=r.ingredients.map(x=>({q:x.q,u:x.u||'',n:x.n,r:RAY.includes(x.r)?x.r:'Autre',b:!!x.b||isBasic(x.n)}));
-  draft.base=n;
+  draft.base=n;openIng=-1;
   if(r.title&&!draft.title.trim()){draft.title=r.title;$('fTitle').value=r.title}
   stat((r.source==='généré'?'Liste générée automatiquement : vérifie-la.':'Ingrédients repris de la recette.')+(r.note?' '+r.note:''));
   renderIngs();
@@ -580,16 +622,19 @@ $('fTitle').addEventListener('input',e=>draft.title=e.target.value);
 for(const i of['fCam','fGal'])$(i).addEventListener('change',async e=>{const f=e.target.files?.[0];e.target.value='';if(!f||!draft)return;
  const b=await shrink(f);if(!draft)return;if(draft.photoUrl)URL.revokeObjectURL(draft.photoUrl);draft.photoBlob=b;draft.photoUrl=URL.createObjectURL(b);setPreview();
  stat('Photo prête : lance « Trouver les ingrédients ».')});
-$('fOver').addEventListener('change',e=>{draft.over=e.target.checked;if(draft.over){draft.serv=draft.base;servUI();renderIngs();$('fServ').focus()}else{rescale(persons());servUI();renderIngs()}});
-$('fServ').addEventListener('change',e=>{const n=Math.max(1,Math.min(30,Math.round(+e.target.value)||persons()));draft.serv=n;rescale(n);servUI();renderIngs()});
+$('fMinus').onclick=()=>setServ(effD()-1);$('fPlus').onclick=()=>setServ(effD()+1);$('fReset').onclick=()=>setServ(persons());
 for(const L of['ingList','ingBase']){
  $(L).addEventListener('input',e=>{const r=e.target.closest('.ing');if(!r)return;const g=draft.ings[+r.dataset.i],c=e.target.className;
   if(c==='q'){const v=parseFloat(e.target.value.replace(',','.'));g.q=isFinite(v)&&v>0?v:null}else if(c==='u')g.u=e.target.value;else if(c==='n')g.n=e.target.value;else if(c==='r')g.r=e.target.value});
- $(L).addEventListener('click',e=>{const d=e.target.closest('[data-del]'),m=e.target.closest('[data-mv]');
-  if(d){draft.ings.splice(+d.dataset.del,1);renderIngs()}else if(m){const g=draft.ings[+m.dataset.mv];g.b=!g.b;renderIngs()}});
+ $(L).addEventListener('click',e=>{const o=e.target.closest('[data-open]'),d=e.target.closest('[data-del]'),m=e.target.closest('[data-mv]'),c=e.target.closest('[data-close]');
+  if(o){const i=+o.dataset.open;openIng=openIng===i?-1:i;renderIngs();if(openIng===i)document.querySelector('.ing.open')?.scrollIntoView({block:'nearest'})}
+  else if(d){draft.ings.splice(+d.dataset.del,1);openIng=-1;renderIngs()}
+  else if(m){const g=draft.ings[+m.dataset.mv];g.b=!g.b;openIng=-1;renderIngs()}
+  else if(c){openIng=-1;renderIngs()}});
+ $(L).addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.ie input')){e.preventDefault();openIng=-1;renderIngs()}});
 }
-const addRow=(b,L)=>{draft.ings.push({q:null,u:'',n:'',r:b?'Épicerie salée':'Autre',b});renderIngs();$(L).lastElementChild?.querySelector('.n')?.focus()};
-$('addIng').onclick=()=>addRow(false,'ingList');$('addBase').onclick=()=>addRow(true,'ingBase');
+const addRow=b=>{draft.ings.push({q:null,u:'',n:'',r:b?'Épicerie salée':'Autre',b});openIng=draft.ings.length-1;renderIngs();const n=document.querySelector('.ing.open .n');n?.focus();n?.scrollIntoView({block:'center'})};
+$('addIng').onclick=()=>addRow(false);$('addBase').onclick=()=>addRow(true);
 $('fetch').onclick=fetchIngs;$('edSave').onclick=save;$('edDel').onclick=del;$('edDup').onclick=dupFromEditor;
 $('edClose').onclick=$('edCancel').onclick=closeEditor;
 $('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeEditor()});
