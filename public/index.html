@@ -333,24 +333,25 @@ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const p=$(
  finally{$('loginBtn').disabled=false}});
 
 /* ---------- données ---------- */
-let loadSeq=0;
+let loadSeq=0,writeSeq=0,lastRev=0;
 const busy=()=>queues.size>0||sending;
-function applyWeek(d){S.meals=d.meals||{};S.persons=d.persons||null;S.checks=d.checks||{};S.adds=d.adds||{};S.loaded=true;note('');render();if(draft&&!draft.over)rescale(persons())}
+function applyWeek(d){if((d.rev||0)<lastRev)return;lastRev=d.rev||0;S.meals=d.meals||{};S.persons=d.persons||null;S.checks=d.checks||{};S.adds=d.adds||{};S.loaded=true;note('');render();if(draft&&!draft.over)rescale(persons())}
 async function load(quiet){
  if(!fkey){showLogin();return}
- const w=wk,seq=++loadSeq;
- if(!quiet){S.meals={};S.persons=null;S.checks={};S.adds={};S.loaded=false;render()}
- try{const d=await api('/api/week?w='+w);if(seq!==loadSeq||w!==wk||busy())return;applyWeek(d)}
+ const w=wk,seq=++loadSeq,ws=writeSeq;
+ if(!quiet){S.meals={};S.persons=null;S.checks={};S.adds={};S.loaded=false;lastRev=0;render()}
+ // une lecture partie avant un enregistrement ne doit jamais écraser ce qui vient d'être modifié
+ try{const d=await api('/api/week?w='+w);if(seq!==loadSeq||w!==wk||ws!==writeSeq||busy())return;applyWeek(d)}
  catch(e){if(e.code!=='auth'&&!quiet)note('Impossible de charger le menu. Vérifie ta connexion puis réessaie.')}
 }
 const queues=new Map();let flushT=null,sending=false;
-function queue(w,...ops){if(!queues.has(w))queues.set(w,[]);queues.get(w).push(...ops);clearTimeout(flushT);flushT=setTimeout(flush,500)}
+function queue(w,...ops){writeSeq++;if(!queues.has(w))queues.set(w,[]);queues.get(w).push(...ops);clearTimeout(flushT);flushT=setTimeout(flush,500)}
 async function flush(keepalive){
  clearTimeout(flushT);if(sending){flushT=setTimeout(flush,300);return}
  sending=true;
  try{for(const[w,ops]of[...queues]){queues.delete(w);
   try{const d=await api('/api/week?w='+w,{ops},{keepalive});if(w===wk&&!queues.has(wk))applyWeek(d)}
-  catch(e){if(e.code!=='auth')note('Enregistrement impossible : '+(e.message||'réessaie.'));if(w===wk)setTimeout(()=>load(true),0)}}}
+  catch(e){if(e.code!=='auth')note('Enregistrement impossible : '+(e.message||'réessaie.'));if(w===wk){writeSeq++;lastRev=0;setTimeout(()=>load(true),0)}}}}
  finally{sending=false}
 }
 function putMeal(id,data){const w=id.split('_')[0];
