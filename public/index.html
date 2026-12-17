@@ -218,7 +218,14 @@ h1{font-size:clamp(28px,5vw,44px);font-weight:800}
 .ings{display:grid;border-top:1px solid var(--line)}
 .ings:empty{display:none}
 .ing{border-bottom:1px solid var(--line)}
-.iv{width:100%;display:grid;grid-template-columns:76px minmax(0,1fr) auto;grid-template-areas:"q n c" "q r c";column-gap:10px;align-items:center;text-align:start;border:0;background:none;padding:10px 2px;min-height:56px;cursor:pointer}
+.ihd{display:flex;align-items:center;gap:6px}
+.delb{flex:none;width:40px;min-height:48px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--mute);font-size:22px;line-height:1}
+.delb:hover{color:var(--tomd);border-color:var(--tom)}
+.mvb{flex:none;width:50px;min-height:48px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 0}
+.mvb svg{width:18px;height:18px}
+.mvb small{font-size:11px;font-weight:700}
+.mvb:hover{color:var(--tomd);border-color:var(--tom)}
+.iv{flex:1;width:100%;display:grid;grid-template-columns:64px minmax(0,1fr) auto;grid-template-areas:"q n c" "q r c";column-gap:10px;align-items:center;text-align:start;border:0;background:none;padding:10px 2px;min-height:56px;cursor:pointer}
 .iv b{grid-area:q;font-weight:700}
 .iv .in2{grid-area:n;font-size:16px}
 .iv .in2 em{color:var(--mute)}
@@ -504,8 +511,8 @@ function rescale(n){if(!draft||!n||n===draft.base)return;const f=n/draft.base;dr
 let openIng=-1;
 const CHEV='<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
 function rowHtml(g,i){const open=i===openIng,q=g.q==null?'':fmtNum(nice(g.q,g.u));
- return `<div class="ing${open?' open':''}" data-i="${i}"><button class="iv" data-open="${i}" aria-expanded="${open}"><b>${q?esc(q+(g.u?' '+g.u:'')):'—'}</b><span class="in2">${esc(g.n)||'<em>Nouvel ingrédient</em>'}</span><small>${esc(g.r)}</small>${CHEV}</button>`
- +(open?`<div class="ie"><label>Quantité<input class="q" inputmode="decimal" placeholder="—" value="${esc(q)}"></label><label>Unité<input class="u" list="units" placeholder="g, kg… ou vide" value="${esc(g.u)}"></label><label class="full">Ingrédient<input class="n" placeholder="ex. pommes de terre" value="${esc(g.n)}"></label><label class="full">Rayon<select class="r">${RAY.map(r=>`<option${r===g.r?' selected':''}>${esc(r)}</option>`).join('')}</select></label><div class="ia"><button class="btn ghost" data-mv="${i}">${g.b?'Mettre dans les courses':'Passer en « au besoin »'}</button><button class="btn ghost danger" data-del="${i}">Retirer</button><button class="btn" data-close>OK</button></div></div>`:'')+'</div>'}
+ return `<div class="ing${open?' open':''}" data-i="${i}"><div class="ihd"><button class="iv" data-open="${i}" aria-expanded="${open}"><b>${q?esc(q+(g.u?' '+g.u:'')):'—'}</b><span class="in2">${esc(g.n)||'<em>Nouvel ingrédient</em>'}</span><small>${esc(g.r)}</small>${CHEV}</button><button class="mvb" data-mv="${i}" title="${g.b?'Mettre dans les courses':'Passer en « au besoin »'}" aria-label="${g.b?'Mettre dans les courses':'Passer en au besoin'} : ${esc(g.n)}">${g.b?MV.up:MV.down}<small>${g.b?'acheter':'placard'}</small></button><button class="delb" data-del="${i}" title="Retirer" aria-label="Retirer ${esc(g.n)||'cet ingrédient'}">×</button></div>`
+ +(open?`<div class="ie"><label>Quantité<input class="q" inputmode="decimal" placeholder="—" value="${esc(q)}"></label><label>Unité<input class="u" list="units" placeholder="g, kg… ou vide" value="${esc(g.u)}"></label><label class="full">Ingrédient<input class="n" placeholder="ex. pommes de terre" value="${esc(g.n)}"></label><label class="full">Rayon<select class="r">${RAY.map(r=>`<option${r===g.r?' selected':''}>${esc(r)}</option>`).join('')}</select></label><div class="ia"><button class="btn" data-close>OK</button></div></div>`:'')+'</div>'}
 function renderIngs(){
  const rows=draft.ings.map((g,i)=>[g,i]),main=rows.filter(([g])=>!g.b),base=rows.filter(([g])=>g.b);
  $('ingList').innerHTML=main.map(([g,i])=>rowHtml(g,i)).join('');
